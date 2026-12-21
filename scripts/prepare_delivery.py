@@ -151,8 +151,14 @@ def _build_candidate(output, root=ROOT):
         paths[f'drupal/site-pages/{page}.html'] = root/'.local/drupal-public-candidate/site-pages'/f'{page}.html'
     version = read_version(root)
     require(PUBLISHED_VERSION not in paths, 'version.json is generated, not versioned in drupal/web.')
-    from zoneinfo import ZoneInfo  # Construction en CI seulement ; la vérification reste compatible 3.6.
-    date = datetime.now(ZoneInfo('Europe/Paris')).strftime('%Y.%m.%d')
+    # Construction seulement (la vérification reste compatible 3.6). Date de Paris comme AVEREO ;
+    # sans base des fuseaux (Windows sans tzdata), date UTC.
+    try:
+        from zoneinfo import ZoneInfo
+        zone = ZoneInfo('Europe/Paris')
+    except Exception:
+        zone = timezone.utc
+    date = datetime.now(zone).strftime('%Y.%m.%d')
     published = json.dumps({'application': APPLICATION, 'version': version, 'date': date,
                             'commit': revision[:7], 'libelle': f'{date}-V{version}'}).encode() + b'\n'
     files = {}
