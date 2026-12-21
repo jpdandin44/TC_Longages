@@ -15,6 +15,19 @@ from delivery_shared import digest, require, validate_revision, verify_zip, qual
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ('index', 'competitions', 'calendrier', 'disponibilites', 'equipes', 'espace', 'contact')
+APPLICATION = 'tc-longages'
+VERSION = re.compile(r'[0-9]+\.[0-9]+\.[0-9]+')
+# Fichier publié à la racine web : même format que les applications AVEREO (prepare-version.mjs).
+PUBLISHED_VERSION = 'drupal/web/version.json'
+
+
+def read_version(root=ROOT):
+    """Numéro x.y.z déclaré dans version.json ; jamais deviné."""
+    data = json.loads((Path(root)/'version.json').read_text(encoding='utf-8'))
+    require(isinstance(data, dict) and data.get('application') == APPLICATION
+            and isinstance(data.get('version'), str) and VERSION.fullmatch(data['version']),
+            'version.json must declare tc-longages and a x.y.z version.')
+    return data['version']
 
 
 def validate_inputs(env):
@@ -44,6 +57,14 @@ def verify_candidate(path, expected_sha):
             'Unconfigured candidate required.')
     files = {key: value for key, value in inventory.items() if key != 'manifest.json'}
     require(files == manifest.get('files'), 'Candidate bytes differ from manifest.')
+    version = manifest.get('version')
+    # Les candidats antérieurs au numéro de version restent vérifiables, sans numéro inventé.
+    if version is not None:
+        require(isinstance(version, str) and VERSION.fullmatch(version), 'Invalid candidate version.')
+        with zipfile.ZipFile(path) as archive:
+            published = json.loads(archive.read(PUBLISHED_VERSION)) if PUBLISHED_VERSION in files else {}
+        require(published.get('application') == APPLICATION and published.get('version') == version
+                and published.get('commit') == expected_sha[:7], 'Published version differs from manifest.')
     required = {'drupal/composer.lock', 'drupal/composer.json', 'drupal/vendor/autoload.php',
                 'drupal/web/core/lib/Drupal.php', 'drupal/web/.htaccess',
                 'drupal/web/modules/custom/tcl_site/tcl_site.info.yml',
@@ -58,7 +79,7 @@ def verify_candidate(path, expected_sha):
                 'Private file in candidate.')
     return {'sourceCommit': expected_sha, 'sourceClean': manifest.get('sourceClean'), 'archiveSha256': digest(path),
             'manifestSha256': inventory['manifest.json']['sha256'], 'regularFiles': len(files),
-            'status': 'candidate_verified_unconfigured', 'deploymentExecuted': False}
+            'version': version, 'status': 'candidate_verified_unconfigured', 'deploymentExecuted': False}
 
 
 def verify_receipt(archive, receipt):
@@ -79,7 +100,8 @@ def verify_receipt(archive, receipt):
     result = verify_candidate(archive, sha)
     require(result['sourceClean'] is True, 'Clean manifest source required.')
     require(result['manifestSha256'] == receipt['manifestSha256']
-            and result['regularFiles'] == receipt.get('regularFiles'),
+            and result['regularFiles'] == receipt.get('regularFiles')
+            and result['version'] == receipt.get('version'),
             'Manifest or inventory differs from preparation receipt.')
     return dict(result, receiptVerified=True)
 
@@ -127,6 +149,12 @@ def _build_candidate(output, root=ROOT):
                     paths[path.relative_to(root).as_posix()] = path
     for page in PAGES:
         paths[f'drupal/site-pages/{page}.html'] = root/'.local/drupal-public-candidate/site-pages'/f'{page}.html'
+    version = read_version(root)
+    require(PUBLISHED_VERSION not in paths, 'version.json is generated, not versioned in drupal/web.')
+    from zoneinfo import ZoneInfo  # Construction en CI seulement ; la vérification reste compatible 3.6.
+    date = datetime.now(ZoneInfo('Europe/Paris')).strftime('%Y.%m.%d')
+    published = json.dumps({'application': APPLICATION, 'version': version, 'date': date,
+                            'commit': revision[:7], 'libelle': f'{date}-V{version}'}).encode() + b'\n'
     files = {}
     output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(output, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
@@ -142,7 +170,13 @@ def _build_candidate(output, root=ROOT):
             info.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(info, data)
             files[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
-        manifest = {'format': 'tcl-drupal-delivery-v1', 'sourceCommit': revision, 'sourceClean': clean,
+        info = zipfile.ZipInfo(PUBLISHED_VERSION)
+        info.create_system = 3
+        info.external_attr = (stat.S_IFREG | 0o644) << 16
+        info.compress_type = zipfile.ZIP_DEFLATED
+        archive.writestr(info, published)
+        files[PUBLISHED_VERSION] = {'bytes': len(published), 'sha256': hashlib.sha256(published).hexdigest()}
+        manifest = {'format': 'tcl-drupal-delivery-v1', 'sourceCommit': revision, 'sourceClean': clean, 'version': version,
                     'createdAt': datetime.now(timezone.utc).isoformat(), 'files': files,
                     'configured': False, 'publicOpeningAuthorized': False,
                     'missing': ['hosting profile', 'private settings', 'SQL database',

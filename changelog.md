@@ -5,12 +5,16 @@ title: Journal des évolutions du site
 status: active
 version: git
 created: 2026-09-16
-updated: 2026-11-27
+updated: 2026-12-21
 owner: jpdandin
 tags:
   - changelog
   - reprise
 ---
+
+## 2026-12-21 — numéro de version 1.0.0
+
+Le site a un numéro de version (`version.json`, départ 1.0.0) à augmenter à chaque PR qui modifie le site livré ; un test de la CI le contrôle. Le candidat de livraison le porte dans son manifeste, son reçu et un `version.json` publié. Aucun workflow modifié, aucune livraison. Voir [le guide](docs/numero-de-version.md).
 
 ## 2026-11-27 — sécurité des dépendances de la candidate PR 37
 
