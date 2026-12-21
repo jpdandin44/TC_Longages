@@ -1,7 +1,7 @@
 {
   "format": "tcl-git-candidate-v1",
   "project": "tclongages",
-  "sourceCommit": "5c5405e20694424c4897cd16e461310dea9f4d20",
+  "sourceCommit": "452c2ee4617beea0463c5bbd8a9f272fbdd1f36e",
   "excludedPaths": [
     "data/framework-candidate.json",
     "data/framework-revue-verification.json",
@@ -1304,9 +1304,9 @@
     {
       "path": "docs/numero-de-version.md",
       "mode": "100644",
-      "gitBlob": "09db42ca39ea557e0cd623d1515c18e78c0c6173",
-      "size": 1922,
-      "sha256": "5163fa3d6e2b960cf4514953ad6957d44ec6c3f7bc8d95b2e1224a250c2ef661"
+      "gitBlob": "0536808cacae2aab19741bfc52bb82799b004229",
+      "size": 2082,
+      "sha256": "9af3026baa095b75d772cd3d585f3b6aefa1d5369e734e1c7d65f4fb1c6c4b0f"
     },
     {
       "path": "docs/parcours-mise-en-ligne.md",
@@ -5399,9 +5399,9 @@
     {
       "path": "scripts/check_version.py",
       "mode": "100644",
-      "gitBlob": "277c0b72e9b59a8dfc87b7ecbfa61ff91df43f61",
-      "size": 2554,
-      "sha256": "8a765d1827e71675a72fdfb3d594ead5f3215a8ff7c5a192a47ed765c53d2e51"
+      "gitBlob": "331884944604d6b606eee667468e9b45f3746335",
+      "size": 2918,
+      "sha256": "f8474e92d4b681bd986f618a0c60f4de1d941a2a93471bad99c07a5857655a49"
     },
     {
       "path": "scripts/cockpit-local.mjs",
@@ -6736,9 +6736,9 @@
     {
       "path": "tests/test_version.py",
       "mode": "100644",
-      "gitBlob": "bb5584ab2f946b27f61af0f008fffbc9fb80702c",
-      "size": 1985,
-      "sha256": "8d5c90eda491539ad04916043a1a23c0d8d9c14c94970cfe009db629f7bed136"
+      "gitBlob": "81577f65e8fc0a4ef2f4c7dbfe3e9d76cde03a7f",
+      "size": 3507,
+      "sha256": "58bb68cb9c5a7693360b4927a3838147a71c36d34d34a478f9f39cc1b95dfa05"
     },
     {
       "path": "tests/whatsapp.test.mjs",
@@ -7000,5 +7000,5 @@
       "sha256": "80c431bc8793ec4b2a4f924211d90cc8a617312c71a4664e3b2091eccc8b6b89"
     }
   ],
-  "artifactDigest": "ee236ac4c11283ac753ece9f7ddabece8393ad4e858826f40b58010b4961c31c"
+  "artifactDigest": "6eb2cea466f80f5e710e91860a9405cc33248174b11d3f3b78f6bab7c5fc7ae3"
 }
