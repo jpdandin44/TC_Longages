@@ -1,7 +1,7 @@
 {
   "format": "tcl-git-candidate-v1",
   "project": "tclongages",
-  "sourceCommit": "b79cfb2cdf349a932be51c3ccb455657b5263bb7",
+  "sourceCommit": "c0ee72e40d792f094264ff0311cdd064871d6226",
   "excludedPaths": [
     "data/framework-candidate.json",
     "data/framework-revue-verification.json",
@@ -58,9 +58,9 @@
     {
       "path": ".github/workflows/ci.yml",
       "mode": "100644",
-      "gitBlob": "db88c66c7bb8af92cebbc3f19276849ae32639da",
+      "gitBlob": "256dc45daa137fe8f8ecda513938a811d65413c4",
       "size": 9196,
-      "sha256": "d71cded9205618f30e7f9ba95d8eafb8927402aa47b8d9de9ddfa519989feb83"
+      "sha256": "5c58f5e6b41b66a25fa48037ae1c660f5212d2332070820372a0f58b8a888386"
     },
     {
       "path": ".github/workflows/deployer.yml.example",
@@ -268,9 +268,9 @@
     {
       "path": "changelog.md",
       "mode": "100644",
-      "gitBlob": "23a7177777d42c179e864e80837834c10208b7c1",
-      "size": 76859,
-      "sha256": "36bbf265716ceb0b65e75fca5feb58bd025d0ddb5b133e16e3508e4145d62d9e"
+      "gitBlob": "5b01a7f3973f87daa8e23213021933cbb4058c6d",
+      "size": 77213,
+      "sha256": "688b9fe882eb4c6b38bacb6ff6aa6fc804b0537b2c3a71af5a21eaf9ce558c79"
     },
     {
       "path": "config/agenda-local.json",
@@ -289,9 +289,9 @@
     {
       "path": "config/launch-beta-maintenance/composer.lock",
       "mode": "100644",
-      "gitBlob": "9acb9190ea8c68de39612dead8661611197b4862",
-      "size": 248548,
-      "sha256": "d01fa36433b1569a0e711a4a2f43326a4c304185adb122620b26bcc6b8f28b94"
+      "gitBlob": "36b8e834a20bdc7817e8a94e980c54fc598c0723",
+      "size": 248362,
+      "sha256": "20829c74caecdaddcdec4f343e9721534866d4af877774385761dcc62968b275"
     },
     {
       "path": "config/launch-beta/source-binding.json",
@@ -926,9 +926,9 @@
     {
       "path": "data/drupal-security-local.json",
       "mode": "100644",
-      "gitBlob": "ce6c42da13dfbb333cee8404ab8c3387b125b97f",
-      "size": 1519,
-      "sha256": "3eb60f7fc1b70c1859f3c9fd61f1750263b9e1d60b326a4fd1e5dbadffddba3f"
+      "gitBlob": "26fb98578c632660b42a3c0c4d4c9752ccec6ec2",
+      "size": 1379,
+      "sha256": "381651b9a246d8485f2b3dc78614e047fc10ded410f5892024e5d27b73bdb61c"
     },
     {
       "path": "data/edition-contact-verification.json",
@@ -1269,9 +1269,9 @@
     {
       "path": "docs/lancement-beta.md",
       "mode": "100644",
-      "gitBlob": "57466388e69269fcd308075779f444f1fac95484",
-      "size": 8058,
-      "sha256": "be567fea2794a4822dacf65bdbfbb6ea87588f933e1836998415c891051b73b5"
+      "gitBlob": "0c8ce46b077b26ced1d744f29cd314da0b739450",
+      "size": 9193,
+      "sha256": "9d7d298d01f9b58baf18a64892813a91ac984fbce418112c9a00b2829ff4f63d"
     },
     {
       "path": "docs/modifier-textes-drupal.md",
@@ -2655,9 +2655,9 @@
     {
       "path": "drupal/composer.lock",
       "mode": "100644",
-      "gitBlob": "eafdac8ae2ff679fcc9772153919e8b66711b4d0",
-      "size": 280289,
-      "sha256": "01258e86ca7b4d93a9d0eace107672c6c2f8d717a0d5dce80b8b647b8f0d87ed"
+      "gitBlob": "25dae32ec6b646d8a05273edff98b7ea9ab38056",
+      "size": 280103,
+      "sha256": "055431c15e4bb0eed19f41dea3bb4f6cd047a637198571bc1feade19f39aad7f"
     },
     {
       "path": "drupal/config/bureau-oauth.example.php",
@@ -5504,9 +5504,9 @@
     {
       "path": "scripts/framework.mjs",
       "mode": "100644",
-      "gitBlob": "4ffed7206a3c1dd1f89b47ed3670e796b0c46f0a",
+      "gitBlob": "26e00661f10da4a5dd4dc229e1fab6a7a0e8e2f6",
       "size": 16751,
-      "sha256": "9c910544339179b31b549da623d987faeae52396c64a3df55b4db75e8cc41c13"
+      "sha256": "b88617622388faa5df5ab81079a6f80185305f3592229634c0d3f2d62e2f698a"
     },
     {
       "path": "scripts/inline-html.mjs",
@@ -6141,9 +6141,9 @@
     {
       "path": "tests/ci-workflows.test.mjs",
       "mode": "100644",
-      "gitBlob": "9dc7bab48abe91532d7857e8209815512aa8023e",
+      "gitBlob": "322db6ec48789f8c7c191f4c3436d6dcaf2642f8",
       "size": 12004,
-      "sha256": "4f8b7b58aba94006b5a57cdc35b3a8965bc1d0aba548cdb863b17de60a1e12b3"
+      "sha256": "e8cd48b3280babeb43875524246c65365c206984caea095cb0906db4582754d8"
     },
     {
       "path": "tests/club-followup-access.php",
@@ -6972,5 +6972,5 @@
       "sha256": "80c431bc8793ec4b2a4f924211d90cc8a617312c71a4664e3b2091eccc8b6b89"
     }
   ],
-  "artifactDigest": "3543318df681c10b697012c7f62a98495641d0e5d9c88159ca3081fea91f72c9"
+  "artifactDigest": "2bcfdf9a8caa6f1a382a8f8b12a50162d34689778917667cd3455eae1f5a1da5"
 }
