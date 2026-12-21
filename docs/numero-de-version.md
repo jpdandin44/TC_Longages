@@ -22,7 +22,7 @@ Le numéro du site est dans [`version.json`](../version.json), à la racine du d
 
 ## Ce qui oblige à l'augmenter
 
-Toute PR qui modifie le site livré : `drupal/`, `src/`, `config/`, `Images_Photos/`, les tarifs de `data/`, les dépendances npm et les scripts qui construisent les pages ou le candidat (liste exacte dans `scripts/check_version.py`). La documentation, les tests et les suivis ne comptent pas. Le numéro ne baisse jamais.
+Toute PR qui modifie le site livré : `drupal/web/` et les fichiers Composer, `src/`, `config/`, `Images_Photos/`, les deux fichiers de tarifs de `data/`, les dépendances npm et les scripts qui construisent les pages ou le candidat (liste exacte dans `scripts/check_version.py` ; un test vérifie qu’elle couvre toutes les sources du candidat et tous les modules des générateurs de pages). La documentation, les tests et les suivis ne comptent pas. Le numéro ne baisse jamais.
 
 Le contrôle est un test (`tests/test_version.py`) exécuté par la tâche `delivery-safety` de la CI : il compare au point de départ de la PR. En local : `python3 scripts/check_version.py origin/main`. Les workflows ne sont pas modifiés.
 

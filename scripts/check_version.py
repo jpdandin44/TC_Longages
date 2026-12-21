@@ -10,12 +10,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VERSION_FILE = 'version.json'
-# What ends up in the Drupal candidate or in its generated public pages.
-SHIPPED_PREFIXES = ('drupal/', 'src/', 'config/', 'Images_Photos/', 'data/tarifs')
-SHIPPED_FILES = {'package.json', 'package-lock.json', 'scripts/prepare_delivery.py',
-                 'scripts/build-officiel.mjs', 'scripts/build-drupal-public-pages.mjs',
-                 'scripts/inline-html.mjs', 'scripts/official-config.mjs', 'scripts/tariffs.mjs',
-                 'scripts/adult-tariffs.mjs', 'scripts/calendar-embed.mjs'}
+# What ends up in the Drupal candidate (prepare_delivery.py) or in its generated public pages
+# (build-officiel.mjs, build-drupal-public-pages.mjs and the modules they import or read).
+SHIPPED_PREFIXES = ('drupal/web/', 'src/', 'config/', 'Images_Photos/')
+SHIPPED_FILES = {'version.json', 'package.json', 'package-lock.json',
+                 'drupal/composer.json', 'drupal/composer.lock', 'drupal/config/settings.hosting.example.php',
+                 'data/tarifs-inscription.json', 'data/correctif-tarifs-adultes.json',
+                 'scripts/prepare_delivery.py', 'scripts/build-officiel.mjs',
+                 'scripts/build-drupal-public-pages.mjs', 'scripts/inline-html.mjs',
+                 'scripts/official-config.mjs', 'scripts/tariffs.mjs', 'scripts/adult-tariffs.mjs',
+                 'scripts/calendar-embed.mjs', 'scripts/calendar-preview.mjs'}
 
 
 def parse(version):
