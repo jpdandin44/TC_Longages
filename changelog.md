@@ -5,12 +5,16 @@ title: Journal des évolutions du site
 status: active
 version: git
 created: 2026-09-16
-updated: 2026-11-27
+updated: 2026-12-21
 owner: jpdandin
 tags:
   - changelog
   - reprise
 ---
+
+## 2026-12-21 — sécurité Drupal 11.4.15
+
+Verrous V2 et copie bêta de CI passés à Drupal 11.4.15 (SA-CORE-2026-020), Symfony 7.4.27, Guzzle, Twig, Composer Installers et lcobucci/jwt ; audits sans avis. Scaffold inchangé, aucun déploiement. Voir [le dossier de lancement](docs/lancement-beta.md#maintenance-des-dépendances--21-décembre-2026).
 
 ## 2026-11-27 — sécurité des dépendances de la candidate PR 37
 

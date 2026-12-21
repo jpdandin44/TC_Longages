@@ -1,25 +1,30 @@
 {
-  "date": "2026-11-18",
-  "baseCommit": "09da456176454ed4e9a03f99999ac04e9aa9119a",
+  "date": "2026-12-21",
+  "baseCommit": "5a2ab4a1474df78c571dd977e38dd03076380f47",
   "advisories": [
-    "SA-CORE-2026-017",
-    "SA-CORE-2026-018"
+    "SA-CORE-2026-020",
+    "CVE-2026-154269"
   ],
   "locks": {
     "v2": {
-      "drupal/core": "11.4.13",
-      "drupal/core-composer-scaffold": "11.4.13",
-      "drupal/core-recommended": "11.4.13",
+      "drupal/core": "11.4.15",
+      "drupal/core-composer-scaffold": "11.4.15",
+      "drupal/core-recommended": "11.4.15",
       "drupal/simple_oauth": "6.1.4",
       "drush/drush": "13.8.0",
-      "masterminds/html5": "2.12.0"
+      "symfony/http-kernel": "v7.4.27",
+      "guzzlehttp/guzzle": "7.19.1",
+      "twig/twig": "v3.32.1",
+      "composer/installers": "v2.4.0",
+      "lcobucci/jwt": "5.6.2"
     },
     "betaMaintenance": {
-      "drupal/core": "11.4.13",
-      "drupal/core-composer-scaffold": "11.4.13",
-      "drupal/core-recommended": "11.4.13",
+      "drupal/core": "11.4.15",
+      "drupal/core-composer-scaffold": "11.4.15",
+      "drupal/core-recommended": "11.4.15",
       "drush/drush": "13.8.0",
-      "masterminds/html5": "2.12.0"
+      "symfony/http-kernel": "v7.4.27",
+      "composer/installers": "v2.4.0"
     }
   },
   "audits": {
@@ -32,24 +37,14 @@
       "abandoned": []
     }
   },
-  "frozenSnapshotVerification": "passed: 65 files, 33 historical module files, unchanged Drupal 11.4.10 snapshot",
+  "scaffold": "core/assets/scaffold identique entre 11.4.14 et 11.4.15",
+  "frozenSnapshotVerification": "passed: snapshot config/launch-beta/source inchangé",
   "hostedDeployment": false,
   "productionTouched": false,
   "mailSent": false,
   "o2switchReportSent": false,
   "limits": [
     "CI must qualify published candidate",
-    "Tiger Protect redirects remain unresolved and unrelated"
-  ],
-  "ciFirstAttempt": {
-    "run": "44372090326",
-    "passed": [
-      "beta-release",
-      "bureau-oauth-runtime",
-      "drupal-mysql",
-      "support-runtime",
-      "delivery-safety"
-    ],
-    "technicalFailure": "Expected version assertion and workflow fingerprint still referenced old CI; both aligned after review of version-only workflow diff."
-  }
+    "JSON:API absence to confirm on hosted databases"
+  ]
 }
