@@ -5,7 +5,7 @@ title: Sources de revue du candidat de lancement beta
 status: in_progress
 version: git
 created: 2026-10-16
-updated: 2026-11-18
+updated: 2026-12-21
 owner: jpdandin
 tags: [lancement, beta, securite, recette]
 ---
@@ -127,3 +127,9 @@ Le contrôle de version du job beta-release attend désormais 11.4.13 pour la co
 Cadrage : correction des dépendances uniquement. Développement local : verrous actualisés et audits effectués. Préproduction : aucun déploiement de ce lot ; la boucle Tiger Protect reste une réserve distincte. Mise en production : exclue de cette demande. Aucun mail ni signalement o2switch envoyé. Les résultats CI du candidat sont conservés dans le suivi canonique, distincts des preuves locales [ci-dessous](../data/drupal-security-local.json).
 
 La première CI du lot passe les audits, OAuth/Bureau, MariaDB, support et sécurité de livraison. Deux contrôles techniques signalaient la référence de version et l’empreinte de workflow devenues anciennes : elles sont réalignées après revue du changement limité à la version attendue. Les protections, permissions et déclencheurs CI restent identiques.
+
+## Maintenance des dépendances — 21 décembre 2026
+
+SA-CORE-2026-020 (CVE-2026-154269, faille JSON:API activement exploitée, corrigée en 11.4.15 le 16 décembre) et des avis Symfony, Guzzle, Twig, Composer Installers et lcobucci/jwt font échouer l'audit. Les deux verrous actifs, `drupal/composer.lock` (V2) et `config/launch-beta-maintenance/composer.lock` (copie bêta de CI), passent à Drupal 11.4.15 avec Symfony 7.4.27, Guzzle 7.19.1, Twig 3.32.1 et Composer Installers 2.4.0 ; le verrou V2 passe aussi lcobucci/jwt à 5.6.2. Simple OAuth et Drush restent inchangés. Les fichiers de scaffold du coeur (`.htaccess` notamment) sont identiques entre 11.4.14 et 11.4.15 : aucun fichier du site ne change.
+
+Le job beta-release attend désormais 11.4.15 pour la copie jetable ; l'empreinte de `ci.yml` est réalignée dans `scripts/framework.mjs`. Le snapshot `config/launch-beta/source/` et son contrat restent intacts. JSON:API n'apparaît ni dans le code ni dans les scripts d'installation ; son absence reste à confirmer sur les bases hébergées. Aucun déploiement : la livraison en production reste un accord distinct.
