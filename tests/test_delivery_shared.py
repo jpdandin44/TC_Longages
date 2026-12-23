@@ -17,7 +17,7 @@ import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent/'scripts'))
 import delivery_shared as shared
-from prepare_delivery import validate_inputs, verify_candidate, verify_receipt, build_candidate, PAGES
+from prepare_delivery import validate_inputs, verify_candidate, verify_receipt, build_candidate, read_version, PAGES
 
 
 class DeliveryGates(unittest.TestCase):
@@ -129,7 +129,7 @@ class DeliveryGates(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_candidate(path, 'a'*40)
 
-    def candidate(self, extra=None, changed_manifest=False):
+    def candidate(self, extra=None, changed_manifest=False, version=None):
         names = ['drupal/composer.lock', 'drupal/composer.json', 'drupal/vendor/autoload.php',
                  'drupal/web/core/lib/Drupal.php', 'drupal/web/.htaccess',
                  'drupal/web/modules/custom/tcl_site/tcl_site.info.yml',
@@ -143,6 +143,8 @@ class DeliveryGates(unittest.TestCase):
         manifest = {'format': 'tcl-drupal-delivery-v1', 'sourceCommit': 'a'*40,
                     'sourceClean': True, 'configured': False,
                     'publicOpeningAuthorized': False, 'files': files}
+        if version is not None:
+            manifest['version'] = version
         return self.zip([*data.items(), ('manifest.json', json.dumps(manifest))])
 
     def test_candidate_full_inventory_and_forbidden_settings(self):
@@ -163,6 +165,7 @@ class DeliveryGates(unittest.TestCase):
             path = self.root/name; path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(b'fixture source')
         (self.root/'.gitignore').write_text('/.local/\n/drupal/vendor/\n/drupal/web/core/\n')
+        (self.root/'version.json').write_text('{"application": "tc-longages", "version": "1.2.3"}\n')
         def git(*args):
             return subprocess.check_output(['git', *args], cwd=self.root, stderr=subprocess.DEVNULL)
         git('init', '--quiet'); git('add', '.')
@@ -179,6 +182,36 @@ class DeliveryGates(unittest.TestCase):
         self.assertTrue(result['sourceClean'])
         self.assertEqual(result['sourceCommit'], sha)
         self.assertFalse(result['deploymentExecuted'])
+        self.assertEqual(result['version'], '1.2.3')
+        with zipfile.ZipFile(self.root/'.local/delivery/candidate.zip') as archive:
+            published = json.loads(archive.read('drupal/web/version.json'))
+            self.assertEqual(json.loads(archive.read('manifest.json'))['version'], '1.2.3')
+        self.assertEqual((published['application'], published['version'], published['commit']),
+                         ('tc-longages', '1.2.3', sha[:7]))
+        self.assertRegex(published['date'], r'^[0-9]{4}\.[0-9]{2}\.[0-9]{2}$')
+        self.assertEqual(published['libelle'], published['date'] + '-V1.2.3')
+
+    def test_version_is_declared_published_and_bound_to_manifest(self):
+        for content in ('{"application": "autre", "version": "1.0.0"}', '{"application": "tc-longages", "version": "v1"}',
+                        '{"application": "tc-longages"}', '[]'):
+            (self.root/'version.json').write_text(content)
+            with self.subTest(content=content), self.assertRaisesRegex(ValueError, 'version'):
+                read_version(self.root)
+        (self.root/'version.json').write_text('{"application": "tc-longages", "version": "1.0.0"}')
+        self.assertEqual(read_version(self.root), '1.0.0')
+        published = lambda version, commit='a'*7: {'drupal/web/version.json': json.dumps(
+            {'application': 'tc-longages', 'version': version, 'commit': commit}).encode()}
+        self.assertEqual(verify_candidate(self.candidate(published('1.0.0'), version='1.0.0'), 'a'*40)['version'], '1.0.0')
+        self.assertIsNone(verify_candidate(self.candidate(), 'a'*40)['version'])
+        for extra, version in ((published('1.0.1'), '1.0.0'), (published('1.0.0', 'b'*7), '1.0.0'),
+                               (None, '1.0.0'), (published('1.0'), '1.0')):
+            with self.subTest(version=version, extra=extra), self.assertRaisesRegex(ValueError, 'version'):
+                verify_candidate(self.candidate(extra, version=version), 'a'*40)
+        archive = self.candidate(published('1.0.0'), version='1.0.0')
+        receipt = verify_candidate(archive, 'a'*40)
+        self.assertTrue(verify_receipt(archive, receipt)['receiptVerified'])
+        with self.assertRaisesRegex(ValueError, 'differs from preparation receipt'):
+            verify_receipt(archive, dict(receipt, version='2.0.0'))
 
     def test_receipt_rejects_substitution_and_incomplete_provenance(self):
         archive = self.candidate()

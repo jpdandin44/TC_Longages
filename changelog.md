@@ -12,6 +12,10 @@ tags:
   - reprise
 ---
 
+## 2026-12-21 — numéro de version 1.0.0
+
+Le site a un numéro de version (`version.json`, départ 1.0.0) à augmenter à chaque PR qui modifie le site livré ; un test de la CI le contrôle. Le candidat de livraison le porte dans son manifeste, son reçu et un `version.json` publié. Aucun workflow modifié, aucune livraison. Voir [le guide](docs/numero-de-version.md).
+
 ## 2026-12-21 — sécurité Drupal 11.4.15
 
 Verrous V2 et copie bêta de CI passés à Drupal 11.4.15 (SA-CORE-2026-020), Symfony 7.4.27, Guzzle, Twig, Composer Installers et lcobucci/jwt ; audits sans avis. Scaffold inchangé, aucun déploiement. Voir [le dossier de lancement](docs/lancement-beta.md#maintenance-des-dépendances--21-décembre-2026).

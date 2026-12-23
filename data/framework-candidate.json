@@ -1,7 +1,7 @@
 {
   "format": "tcl-git-candidate-v1",
   "project": "tclongages",
-  "sourceCommit": "c0ee72e40d792f094264ff0311cdd064871d6226",
+  "sourceCommit": "e14b5e2697a0847c70c4c289e73a2967dcbd6a63",
   "excludedPaths": [
     "data/framework-candidate.json",
     "data/framework-revue-verification.json",
@@ -268,9 +268,9 @@
     {
       "path": "changelog.md",
       "mode": "100644",
-      "gitBlob": "5b01a7f3973f87daa8e23213021933cbb4058c6d",
-      "size": 77213,
-      "sha256": "688b9fe882eb4c6b38bacb6ff6aa6fc804b0537b2c3a71af5a21eaf9ce558c79"
+      "gitBlob": "6b85eb8b396a75c41f70ad36b5e413493ec43766",
+      "size": 77589,
+      "sha256": "bd77b3b63afc37ca743a43499c3ee48d6d7b3c3c57433873987141d285b4c8b0"
     },
     {
       "path": "config/agenda-local.json",
@@ -1300,6 +1300,13 @@
       "gitBlob": "0eb3a2ff7b2ebdef478bcb4b642d56ec0174bdcc",
       "size": 1793,
       "sha256": "381f37879942f2fe7bc3233ebbac19147e029a3996bf9fd0665d0d717a659612"
+    },
+    {
+      "path": "docs/numero-de-version.md",
+      "mode": "100644",
+      "gitBlob": "0536808cacae2aab19741bfc52bb82799b004229",
+      "size": 2082,
+      "sha256": "9af3026baa095b75d772cd3d585f3b6aefa1d5369e734e1c7d65f4fb1c6c4b0f"
     },
     {
       "path": "docs/parcours-mise-en-ligne.md",
@@ -5390,6 +5397,13 @@
       "sha256": "743f7f8c2595bbdb1a0d6cbd257b520decbfb5352c3ca49e6b4d3bc3b02f5310"
     },
     {
+      "path": "scripts/check_version.py",
+      "mode": "100644",
+      "gitBlob": "331884944604d6b606eee667468e9b45f3746335",
+      "size": 2918,
+      "sha256": "f8474e92d4b681bd986f618a0c60f4de1d941a2a93471bad99c07a5857655a49"
+    },
+    {
       "path": "scripts/cockpit-local.mjs",
       "mode": "100644",
       "gitBlob": "5c006b43ab9cf31eaca36aaaaa11d36a516bd556",
@@ -5602,9 +5616,9 @@
     {
       "path": "scripts/prepare_delivery.py",
       "mode": "100644",
-      "gitBlob": "eca05c9bd370d5eecd1a61dafb1c9b6975c8445c",
-      "size": 10377,
-      "sha256": "4d2f8c0fd23742b3424f9e70343d28e394a04502b4dbcfb2673d9200f54461ca"
+      "gitBlob": "76513b85f19f520795ead57d99dc327a5d212ccb",
+      "size": 12800,
+      "sha256": "61a24023c151b33a64ae811274d87b9310b98e3b850b9ee6f51df630be8b1e07"
     },
     {
       "path": "scripts/preview-server.mjs",
@@ -6652,9 +6666,9 @@
     {
       "path": "tests/test_delivery_shared.py",
       "mode": "100644",
-      "gitBlob": "d286be250cd181dd8f4212842d9e8ab930b0d53b",
-      "size": 15391,
-      "sha256": "3d780755fd662703745c8ad621b453f85fa2a33f5850f70f37cb962b8a70e434"
+      "gitBlob": "2499e7f8343ae8e354b860f1bddf1502f06056e9",
+      "size": 17931,
+      "sha256": "66a4615a11121bd760de02691ad80c423a5d5377e89ef48abce5070e367e5cdb"
     },
     {
       "path": "tests/test_editor_http.py",
@@ -6720,6 +6734,13 @@
       "sha256": "eed117323c65fe718892062f5054c524245fdb168c592354ddf2f21b128f5ed4"
     },
     {
+      "path": "tests/test_version.py",
+      "mode": "100644",
+      "gitBlob": "81577f65e8fc0a4ef2f4c7dbfe3e9d76cde03a7f",
+      "size": 3507,
+      "sha256": "58bb68cb9c5a7693360b4927a3838147a71c36d34d34a478f9f39cc1b95dfa05"
+    },
+    {
       "path": "tests/whatsapp.test.mjs",
       "mode": "100644",
       "gitBlob": "b56eee1477d54e3874fffa9facf5a96f07405132",
@@ -6732,6 +6753,13 @@
       "gitBlob": "805848459fabeaa542ee7d4f634ee388c99b183d",
       "size": 6898,
       "sha256": "72c71b3e3b2d180765fa70207f770e1325c288bcf32d4babff4a2ce82859eb99"
+    },
+    {
+      "path": "version.json",
+      "mode": "100644",
+      "gitBlob": "321c3759086c787ae92347d50d550ceee9449e89",
+      "size": 57,
+      "sha256": "dd0fcea3bbb049bda91beabfba148a5aa420db556762b33e2f3e272efc231c47"
     },
     {
       "path": "workflows/agenda-events-preproduction/README.md",
@@ -6972,5 +7000,5 @@
       "sha256": "80c431bc8793ec4b2a4f924211d90cc8a617312c71a4664e3b2091eccc8b6b89"
     }
   ],
-  "artifactDigest": "2bcfdf9a8caa6f1a382a8f8b12a50162d34689778917667cd3455eae1f5a1da5"
+  "artifactDigest": "5ee2394ef84f113828ec564b255cb36588557b39f0e2baebbcea58057ebc1da3"
 }
